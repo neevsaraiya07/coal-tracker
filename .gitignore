@@ -18,3 +18,5 @@ config.properties
 # Python generated files
 __pycache__/
 *.py[cod]
+
+/lib/mysql-connector-j-9.5.0.jar

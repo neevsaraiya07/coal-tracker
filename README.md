@@ -25,7 +25,7 @@ The app's Java server serves the website directly on port 8080 by default. XAMPP
 
 1. Start **MySQL** in the XAMPP Control Panel.
 2. Open `http://localhost/phpmyadmin`, choose **Import**, select `database/schema.sql`, and click **Import**. This creates the database and tables for a new installation.
-3. Run `build.bat` from the project folder.
+3. Run `build.bat` from the project folder. The first build downloads MySQL Connector/J 9.5.0 into the ignored `target` folder, so an internet connection is needed once.
 4. Run `run.bat`. Open `http://localhost:8080`.
 5. Create a Supplier account and a Demander account to explore both workspaces.
 
@@ -76,5 +76,6 @@ Searchable suggestions are based on published Coal India operator areas. They ar
 ## Notes
 
 - Inventory and shipment operations use MySQL transactions and row locking to avoid accepting a stale or insufficient offer.
-- MySQL Connector/J is included in `lib/` for the direct Windows scripts. Maven dependency metadata is in `pom.xml`.
+- The Windows build script downloads MySQL Connector/J 9.5.0 from Maven Central into the ignored `target` folder. Maven dependency metadata is also in `pom.xml`.
 - This is a local development project. Configure a database password and HTTPS/session expiry before exposing it to the public internet.
+
