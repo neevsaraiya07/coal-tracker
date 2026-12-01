@@ -250,6 +250,22 @@ public final class Main {
     a:focus-visible,button:focus-visible{outline:3px solid #ffb33f99;outline-offset:3px}
     @media(max-width:650px){.main-content{padding-top:82px}.welcome{margin-bottom:21px}.stats article{padding:14px 12px}.stats article:after{width:75px;height:75px;right:-28px;top:-35px}.stats article>span{font-size:10px}.stats small{font-size:9px}.stats strong{font-size:21px}.panel{border-radius:13px}.table-wrap{margin-inline:-2px}.auth-card h1{font-size:28px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+    /* Final layout polish: the shared page shell wraps every page in .main-content. */
+    .auth-body .main-content{display:grid;place-items:center;width:100%;max-width:none;min-height:100vh;margin:0;padding:28px;}
+    .auth-body .auth-layout{width:100%;min-height:calc(100vh - 56px);padding:0;}
+    .auth-body footer{display:none}
+    .auth-card{width:min(100%,500px);border-radius:22px;background:linear-gradient(145deg,rgba(21,34,53,.98),rgba(14,24,39,.98));border-color:#ffffff1c;box-shadow:0 32px 100px #020711a6,0 0 0 1px #ffb33f08;}
+    .brand-mark{width:48px;height:48px;border-radius:15px;font-size:24px}
+    .auth-card h1{line-height:1.12}
+    .muted{font-size:14px;line-height:1.65}
+    .auth-form label{font-size:13px;font-weight:600}
+    .auth-form input,.auth-form select{min-height:48px}
+    .auth-form .button{min-height:48px;font-size:13px}
+    .panel, .stats article{backdrop-filter:blur(8px)}
+    .table-wrap{scrollbar-color:#40516a #111a28;scrollbar-width:thin}
+    button,a,input,select{ -webkit-tap-highlight-color:transparent }
+    @media(max-width:650px){.auth-body .main-content{padding:16px}.auth-body .auth-layout{min-height:calc(100vh - 32px);align-items:center}.auth-card{padding:26px 22px;border-radius:18px}}
+    @media(max-height:700px){.auth-body .main-content{align-items:start}.auth-body .auth-layout{min-height:auto;padding-block:16px}}
     """;
   static String alert(String m,String type){return m.isBlank()?"":"<div class='alert "+type+"'>"+m+"</div>";}
   static String csrf(Session s){return "<input type='hidden' name='csrf' value='"+esc(s.csrf())+"'>";}
@@ -273,3 +289,4 @@ public final class Main {
   static void send(HttpExchange x,int status,String type,String body)throws IOException{byte[] data=body.getBytes(StandardCharsets.UTF_8);x.getResponseHeaders().set("Content-Type",type);x.getResponseHeaders().set("X-Content-Type-Options","nosniff");x.getResponseHeaders().set("X-Frame-Options","DENY");x.getResponseHeaders().set("Referrer-Policy","same-origin");x.sendResponseHeaders(status,data.length);try(OutputStream o=x.getResponseBody()){o.write(data);}}
   static void redirect(HttpExchange x,String path)throws IOException{x.getResponseHeaders().set("Location",path);x.sendResponseHeaders(303,-1);x.close();}
 }
+
